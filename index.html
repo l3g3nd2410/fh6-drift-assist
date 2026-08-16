@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="VoLLSOl__8W9rtbQBo7iGIVpfB0uAjQjMTalv-rzpKY" />
 
 <title>FH6 Drift Assist — Forza Horizon Controller Drift Assist Mod</title>
 <meta name="description" content="FH6 Drift Assist is a real-time drift and counter-steer assist tool for Forza Horizon, using live telemetry to help you drift with a controller like a wheel setup.">
@@ -75,7 +76,7 @@
       "name": "Which Forza Horizon games does FH6 Drift Assist support?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Supported Forza Horizon versions are kept up to date on the project's Discord server, where the tool is also distributed."
+        "text": "Forza Horizon 6 only, for now. If you'd like support for another Forza Horizon game, let us know on Discord."
       }
     }
   ]
@@ -83,7 +84,6 @@
 </script>
 
 <style>
-  /* ── Palette : reprise exacte de UiTheme.h (Colors namespace) de l'app ── */
   :root {
     --window: #101010;
     --card: #121212;
@@ -122,13 +122,6 @@
     font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.55;
   }
-  /* padding-left/right en longhand, jamais le raccourci "padding" : .wrap
-     n'est responsable QUE du padding horizontal. Un raccourci "padding:0
-     24px" ici avait ecrase silencieusement le padding-top/bottom de header/
-     section/footer sur TOUTE la page (un selecteur de classe passe toujours
-     devant un selecteur de balise, donc .wrap gagnait pour les 4 valeurs du
-     raccourci, mettant top/bottom a 0 partout) -- c'etait la vraie cause de
-     presque toutes les separations trop serrees signalees jusqu'ici. */
   .wrap { max-width: 920px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 
   .hero-logo {
@@ -137,9 +130,6 @@
     background-size: 208px 208px; background-position: center; background-repeat: no-repeat;
     filter: drop-shadow(0 0 30px rgba(255,255,255,.08));
   }
-  /* Le vrai menu est une fenetre large (landscape) -- .wrap (920px) est trop
-     etroit pour ca, l'app-frame y paraissait trop haute/etroite par rapport
-     a ses vraies proportions. Section dediee, plus large, pour la preview. */
   .wrap-wide { max-width: 1060px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 
   header { padding: 88px 0 72px; text-align: center; }
@@ -228,19 +218,6 @@
 
   .center { text-align: center; }
 
-  /* ══════════════════════════════════════════════════════════════════════
-     Mockup de l'appli -- recopie fidele de UiRenderer.cpp/UiTheme.h : mêmes
-     rayons de coin, mêmes décalages de texte, mêmes courbes de survol, et
-     les mêmes pages/contrôles que le vrai menu ImGui (Dashboard/Assist/
-     Telemetry/Setup/About), pas juste un habillage de couleur.
-     ══════════════════════════════════════════════════════════════════════ */
-  /* Hauteur imposee en JS (voir syncFrameHeight), pas via aspect-ratio :
-     aspect-ratio + hauteurs en % en cascade dans des enfants flex peut, sur
-     certains navigateurs/etats, ne jamais resoudre a une hauteur "definite"
-     -- tout ce qui depend de height:100% s'effondre alors a zero (titlebar
-     visible, reste totalement vide). Une hauteur explicite en px calculee
-     en JS est beaucoup plus robuste et degrade proprement (contenu a sa
-     taille naturelle) si jamais le JS ne tournait pas. */
   .app-frame {
     background: #0c0c0c;
     border: 1px solid rgba(255,255,255,.08);
@@ -263,13 +240,6 @@
   .app-titlebar .app-menu .fh6 { color: var(--accent); font-weight: 600; }
   .app-titlebar .app-menu .rest { color: var(--text); margin-left: 8px; }
 
-  /* Le PNG source est un canvas carre 1024x1024 avec le logo concentre sur
-     une bande horizontale = seulement 25% de la hauteur totale (le reste
-     est transparent) -- l'afficher via <img height:Npx> mettait donc le
-     vrai symbole a Npx*0.25, minuscule. Recadrage via background-image :
-     la bande de contenu est centree sur les deux axes dans le PNG source,
-     donc background-position:center suffit a isoler exactement cette bande
-     une fois background-size mis a l'echelle. */
   .app-wordmark-img {
     width: 140px; height: 40px;
     position: absolute; left: 50%; top: 50%;
@@ -335,23 +305,11 @@
     transition: left .5s cubic-bezier(.22,1,.36,1), width .5s cubic-bezier(.22,1,.36,1);
   }
 
-  /* Hauteur fixe : la vraie fenetre ne change jamais de taille en changeant
-     d'onglet (c'est une fenetre desktop classique) -- ici la hauteur du
-     contenu variait enormement entre Dashboard/Assist/Telemetry, donnant
-     l'impression que toute la page "sautait". overflow-y:auto en secours
-     seulement si un onglet depasse (jamais en usage normal). */
   .app-body { flex: 1; padding: 20px; background: var(--window); overflow-y: auto; overflow-x: hidden; min-height: 0; }
   .app-frame.minimized .app-tabs,
   .app-frame.minimized .app-body,
   .app-frame.closed .app-tabs { display: none; }
 
-  /* Le vrai cardBegin()/cardBeginH() dimensionne toujours la carte
-     principale sur GetContentRegionAvail().y -- elle remplit tout l'espace
-     vertical restant de la fenetre, quel que soit son contenu reel. Chaque
-     onglet est donc une colonne flex pleine hauteur, avec sa carte
-     "de remplissage" en flex:1 (voir .fill-card) pour que le bord de la
-     carte touche toujours le bas de la fenetre, meme quand son contenu est
-     court (About) ou long (Setup). */
   .mock-panel { display: none; }
   .mock-panel.active { display: flex; flex-direction: column; height: 100%; }
   .mock-panel.active.dir-r { animation: slideInR .32s cubic-bezier(.4,0,.2,1); }
@@ -374,7 +332,6 @@
   }
   .closed-panel button:hover { background: var(--neutral-hover); border-color: var(--neutral-border-hover); }
 
-  /* ── card helper (equiv. cardBeginH) ── */
   .mock-card {
     background: var(--card); border: 1px solid var(--card-border);
     border-radius: 18px; padding: 18px 22px 22px;
@@ -386,16 +343,10 @@
   .mock-card p.body-text { color: var(--text-dim); font-size: .82rem; margin: 0 0 4px; }
   .mock-card p.about-intro { color: rgb(200,210,235); font-size: .84rem; margin: 0; }
 
-  /* ── status cards (equiv. statusCard, 92px / radius 16) ── */
   .status-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
   @media (max-width: 560px) { .status-row { grid-template-columns: 1fr; } }
 
   .status-card {
-    /* Pas d'overflow:hidden ici : les enfants (.value/.title) gerent deja
-       leur propre troncature via text-overflow:ellipsis -- overflow:hidden
-       au niveau de la carte coupait le halo de pulsation du point pres du
-       coin arrondi (le rayon de la carte "mange" plus d'espace pres du
-       coin qu'une marge horizontale seule ne le laisse penser). */
     position: relative;
     background: var(--card); border: 1px solid var(--card-border);
     border-radius: 16px; padding: 13px 16px 16px; height: 92px;
@@ -417,9 +368,6 @@
   }
   .status-card .value.ok { color: var(--positive); }
   .status-card .value.warn { color: var(--warning); }
-  /* La carte Telemetry a en plus la zone IP/port superposee a droite (voir
-     .telem-fields) -- comme le vrai statusCard (maxW = sz.x - 56), le texte
-     doit laisser cette place libre au lieu de passer en dessous. */
   #telem-card .value { padding-right: 118px; }
 
   .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; transition: transform .15s ease; }
@@ -452,7 +400,6 @@
   }
   .telem-field-row + .telem-field-row { border-top: 1px solid var(--sep); }
 
-  /* ── dashboard action buttons (equiv. actionButton, 54px / radius 16, glow) ── */
   .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
   @media (max-width: 560px) { .action-row { grid-template-columns: 1fr; } }
   .action-btn {
@@ -470,7 +417,6 @@
   }
   .action-btn.off:hover { background: rgba(230,145,145,.12); border-color: rgba(230,145,145,.36); box-shadow: 0 3px 10px -4px rgba(230,145,145,.25); }
 
-  /* ── readout bars (equiv. metricBar: zero-centered fill + zero tick) ── */
   .metric { margin-bottom: 16px; }
   .metric .label { font-size: .76rem; color: var(--text-dim); margin-bottom: 8px; }
   .readout-bar { position: relative; height: 8px; background: var(--bar-bg); border: 1px solid var(--bar-border); border-radius: 4px; }
@@ -482,7 +428,6 @@
   .readouts { font-size: .78rem; color: var(--text-dim); margin-top: 4px; }
   .readouts div { margin-bottom: 4px; }
 
-  /* ── assist tab : modernSlider (label + draggable track + editable value) ── */
   .mslider { display: flex; align-items: center; gap: 12px; height: 34px; margin-bottom: 4px; }
   .mslider-label { width: 132px; flex: none; font-size: .78rem; color: var(--text); }
   .mslider-track {
@@ -497,11 +442,6 @@
     background: #d3d3d3; transform: translate(-50%,-50%);
     box-shadow: 0 0 0 0 rgba(255,255,255,.14); transition: box-shadow .15s ease;
   }
-  /* Balayage 0 -> valeur a l'entree sur l'onglet Assist (equiv.
-     sliderAnimations.clear() dans renderRoot quand on arrive sur la page
-     Assist -- les sliders repartent de 0 et s'animent jusqu'a leur valeur).
-     Seulement pendant ce court balayage : pas de transition au drag normal,
-     sinon le glissement a la souris devient mou/en retard. */
   .mslider-track.entering .mslider-fill { transition: width .5s cubic-bezier(.16,1,.3,1), background .15s ease; }
   .mslider-track.entering .mslider-thumb { transition: left .5s cubic-bezier(.16,1,.3,1), box-shadow .15s ease; }
   .mslider-track:hover .mslider-thumb, .mslider-track.dragging .mslider-thumb { box-shadow: 0 0 0 6px rgba(255,255,255,.14); }
@@ -528,9 +468,6 @@
   .config-dropdown-arrow { width: 10px; height: 10px; opacity: .6; transition: transform .2s cubic-bezier(.4,0,.2,1); }
   .config-dropdown-arrow.open { transform: rotate(90deg); }
 
-  /* Liste du dropdown de configs (equiv. customConfigDropdown) : "New
-     config..." est toujours le premier item, meme quand une config existe
-     deja -- ce n'est pas juste un libelle "Default" statique. */
   .config-menu {
     position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5;
     background: rgba(18,18,18,.99); border: 1px solid var(--card-border);
@@ -574,7 +511,6 @@
   .neutral-btn.danger { background: var(--danger-idle); border-color: rgba(180,62,72,.4); color: #e3d5d5; }
   .neutral-btn.danger:hover { background: var(--danger-hover); box-shadow: 0 3px 10px -4px rgba(180,62,72,.35); }
 
-  /* ── telemetry tab ── */
   .telem-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
   .telem-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
   @media (max-width: 560px) { .telem-row3, .telem-row2 { grid-template-columns: 1fr; } }
@@ -587,9 +523,6 @@
   .tv-card .label { font-size: .78rem; color: var(--text-dim); line-height: 1.2; margin-bottom: 12px; }
   .tv-card .value { font-size: .96rem; color: #dfdfdf; line-height: 1.2; }
   .tv-card .value.highlight { color: #e1e1e1; }
-  /* Cette carte a un 3e element (la barre) en plus du label/valeur des
-     autres tv-card, dans la meme hauteur fixe de 86px -- marges resserrees
-     pour que la barre ne deborde plus du bas de la carte. */
   .tv-slip .label { margin-bottom: 8px; }
   .tv-slip .value { margin-bottom: 9px; }
   .race-card { display: flex; flex-direction: column; justify-content: center; }
@@ -604,9 +537,6 @@
   .mock-list .row:last-child { border-bottom: none; }
   .mock-list .row b { color: var(--text); font-weight: 500; }
 
-  /* Liste de dependances (Setup) : le vrai UI l'affiche en lignes de texte
-     compactes (cardIndent + ImGui::Text), pas en rangees encadrees/separees
-     -- pas de bordure, espacement serre. */
   .dep-list { margin-bottom: 4px; }
   .dep-row {
     display: flex; align-items: center; gap: 10px;
@@ -630,7 +560,6 @@
   .about-section hr { border: none; border-top: 1px solid var(--sep); margin: 0 0 10px; }
   .about-section p { color: var(--text-dim); font-size: .82rem; margin: 0; }
 
-  /* ── assist tab layout ── */
   .assist-columns { display: flex; gap: 14px; align-items: stretch; flex: 1 1 auto; min-height: 0; }
   .assist-columns .settings-col { flex: 1 1 420px; min-width: 0; }
   .assist-columns .config-col { flex: 0 0 240px; min-width: 0; }
@@ -693,7 +622,6 @@
         <button id="btn-reopen">Reopen preview</button>
       </div>
 
-      <!-- Dashboard -->
       <div class="mock-panel active" id="panel-dashboard">
         <div class="status-row">
           <div class="status-card ok">
@@ -741,7 +669,6 @@
         </div>
       </div>
 
-      <!-- Assist -->
       <div class="mock-panel" id="panel-assist">
         <div class="assist-columns">
           <div class="mock-card settings-col">
@@ -819,7 +746,6 @@
         </div>
       </div>
 
-      <!-- Telemetry -->
       <div class="mock-panel" id="panel-telemetry">
         <div class="telem-row3">
           <div class="tv-card highlight">
@@ -865,7 +791,6 @@
         </div>
       </div>
 
-      <!-- Setup -->
       <div class="mock-panel" id="panel-setup">
         <div class="mock-card fill-card">
           <h4>Setup</h4>
@@ -890,7 +815,6 @@
         </div>
       </div>
 
-      <!-- About -->
       <div class="mock-panel" id="panel-about">
         <div class="mock-card fill-card">
           <h4>About FH6 Drift Assist</h4>
@@ -962,16 +886,6 @@
   </ol>
 </section>
 
-<section class="wrap center">
-  <h2>Get started</h2>
-  <p style="color:var(--text-dim); max-width:480px; margin:0 auto 28px;">
-    FH6 Drift Assist is hosted and distributed on Discord, where you'll also find setup help and support.
-  </p>
-  <a class="cta" href="https://discord.gg/6KCkfTrVT4">
-    Join the Discord →
-  </a>
-</section>
-
 <section class="wrap">
   <h2>FAQ</h2>
   <div class="faq">
@@ -993,9 +907,19 @@
     </details>
     <details>
       <summary>Which Forza Horizon games does it support?</summary>
-      <p>Supported Forza Horizon versions are kept up to date on the project's Discord server, where the tool is also distributed.</p>
+      <p>Forza Horizon 6 only, for now. If you'd like support for another Forza Horizon game, let us know on Discord.</p>
     </details>
   </div>
+</section>
+
+<section class="wrap center">
+  <h2>Get started</h2>
+  <p style="color:var(--text-dim); max-width:480px; margin:0 auto 28px;">
+    FH6 Drift Assist is hosted and distributed on Discord, where you'll also find setup help and support.
+  </p>
+  <a class="cta" href="https://discord.gg/6KCkfTrVT4">
+    Join the Discord →
+  </a>
 </section>
 
 <footer class="wrap">
@@ -1005,15 +929,10 @@
 </footer>
 
 <script>
-  // ── Onglets : pastille de sélection glissante (equiv. l'indicateur animé
-  // de renderTabs) qui se repositionne sur le bouton actif ─────────────────
   const tabPill = document.getElementById('tab-pill');
   const tabIndicator = document.getElementById('tab-indicator');
   const tabButtons = Array.from(document.querySelectorAll('.tab-pill button'));
 
-  // Largeur 36px au repos, 54px seulement quand on survole l'onglet ACTIF
-  // (equiv. targetWidth = 36 + tabHover[requestedPage]*18 du vrai renderTabs)
-  // -- toujours centree sur l'onglet actif.
   const IND_IDLE_W = 36, IND_HOVER_W = 54;
 
   function moveIndicatorTo(btn, width) {
@@ -1025,9 +944,6 @@
     tabIndicator.style.width = w + 'px';
   }
 
-  // Glissement directionnel (equiv. transitionDirection/pageTransition) :
-  // l'onglet entrant vient de la droite si on avance dans la liste des
-  // onglets, de la gauche si on recule.
   let currentTabIndex = 0;
   let previousTabName = 'dashboard';
   tabButtons.forEach((btn, index) => {
@@ -1041,15 +957,11 @@
 
       const panel = document.getElementById('panel-' + btn.dataset.tab);
       if (direction) panel.classList.add(direction);
-      // Force un reflow pour que l'animation CSS se relance a chaque clic,
-      // meme en re-ajoutant la meme classe que la fois precedente.
       void panel.offsetWidth;
       panel.classList.add('active');
 
       moveIndicatorTo(btn, btn.matches(':hover') ? IND_HOVER_W : IND_IDLE_W);
 
-      // Equiv. sliderAnimations.clear() dans renderRoot : en arrivant sur
-      // Assist depuis un autre onglet, les sliders repartent de 0.
       if (btn.dataset.tab === 'assist' && previousTabName !== 'assist') {
         requestAnimationFrame(() => assistSliders.forEach(s => s.animateInFromZero()));
       }
@@ -1069,25 +981,10 @@
   });
   moveIndicatorTo(document.querySelector('.tab-pill button.active'));
 
-  // ── Hauteur de la fenetre (voir commentaire CSS de .app-frame) : impose
-  // une hauteur explicite en px calculee depuis la largeur reelle du cadre,
-  // au lieu de compter sur aspect-ratio + des hauteurs en % en cascade.
-  // ResizeObserver plutot que l'evenement window "resize" : ce dernier ne se
-  // declenche pas de facon fiable pour tous les redimensionnements (zoom du
-  // navigateur, ouverture des devtools, resize programmatique) -- verifie en
-  // testant : apres un resize sans evenement "resize" classique, la hauteur
-  // restait bloquee sur l'ancienne largeur, cause plausible du bug rapporte
-  // ("gros carre vide en reduisant la page"). Garde sur la largeur pour
-  // eviter une boucle : ce meme script modifie la hauteur du meme element.
   const appFrame = document.getElementById('app-frame');
   const FRAME_RATIO = 698 / 980;
   let lastFrameWidth = -1;
   function syncFrameHeight() {
-    // Minimized/closed hide the tabs+body via display:none -- forcing a
-    // height here would keep the frame at full size with just a big empty
-    // gap where they used to be, since display:none can't shrink a height
-    // that's pinned by inline style. Let it size to content (titlebar only)
-    // instead, and force a fresh recompute once back to the normal state.
     if (appFrame.classList.contains('minimized') || appFrame.classList.contains('closed')) {
       appFrame.style.height = '';
       lastFrameWidth = -1;
@@ -1103,15 +1000,9 @@
     new ResizeObserver(syncFrameHeight).observe(appFrame);
   }
   window.addEventListener('resize', syncFrameHeight);
-  // Filet de securite : verifie regulierement independamment de tout
-  // evenement/observer -- ne coute rien (le garde ci-dessus rend syncFrameHeight
-  // un no-op si la largeur n'a pas change) et garantit qu'aucun etat resize
-  // ne peut jamais laisser la hauteur perimee indefiniment.
   setInterval(syncFrameHeight, 400);
   syncFrameHeight();
 
-  // ── Minimize / Close (equiv. renderTopBar window controls) : reversible,
-  // pour ne pas coincer un visiteur du site sur une fenetre "fermee" ───────
   const closedPanel = document.getElementById('closed-panel');
 
   document.getElementById('btn-minimize').addEventListener('click', () => {
@@ -1134,9 +1025,6 @@
     syncFrameHeight();
   });
 
-  // ── Simulation telemetrie live : alimente le Dashboard ET l'onglet
-  // Telemetry en meme temps (comme le vrai flux UDP alimente toutes les
-  // pages a la fois), pas juste l'onglet visible ───────────────────────────
   function setReadout(el, value, min, max) {
     if (!el) return;
     const pct = Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
@@ -1155,8 +1043,8 @@
     const yaw = 0.18 + Math.sin(t * 0.7) * 0.05;
     const velZ = 1.1 + Math.sin(t * 0.55 + 1) * 0.4;
     const slip = 0.03 + Math.sin(t * 0.9) * 0.045;
-    const rawSteer = Math.sin(t * 0.6) * 0.55;
-    const assistOut = Math.sin(t * 0.6 + 0.25) * 0.42;
+    const rawSteer = Math.sin(t * 0.5) * 0.6;
+    const assistOut = -Math.sin(t * 0.5 - 0.35) * 0.4;
     const pkt = 55 + Math.round(Math.sin(t * 0.3) * 4);
     const raceOn = Math.sin(t * 0.1) > -0.4;
 
@@ -1191,9 +1079,6 @@
       tvRace.classList.toggle('warn', !raceOn);
     }
 
-    // La carte Telemetry (et son champ IP/port) alternent Waiting/Receiving,
-    // comme le vrai statut telemOk du dashboard -- "Receiving - NN pkt/s" est
-    // une seule ligne coloree (valeur + sous-texte combines, comme statusCard).
     const telemStatus = document.getElementById('telem-status');
     const telemDot = document.getElementById('telem-dot');
     const telemCard = document.getElementById('telem-card');
@@ -1209,8 +1094,6 @@
     if (telemFieldsBox) telemFieldsBox.classList.toggle('ok', receiving);
   }, 120);
 
-  // ── Assist tab : sliders reellement draggables (equiv. modernSlider :
-  // track cliquable/glissable + valeur editable au double-clic) ───────────
   const assistSliders = [];
 
   function initSlider(rowId) {
@@ -1231,12 +1114,11 @@
       valueEl.textContent = value.toFixed(dec);
     }
 
-    // Balayage 0 -> valeur, uniquement a l'arrivee sur l'onglet Assist.
     function animateInFromZero() {
       track.classList.remove('entering');
       thumb.style.left = '0%';
       fill.style.width = '0%';
-      void track.offsetWidth; // reflow : le 0% doit se peindre sans transition
+      void track.offsetWidth;
       track.classList.add('entering');
       render();
       setTimeout(() => track.classList.remove('entering'), 550);
@@ -1287,8 +1169,6 @@
   ['row-gyro','row-counter','row-slip','row-insm','row-outsm','row-fade','row-rate','row-minspeed']
     .forEach(initSlider);
 
-  // ── Boutons d'action du Dashboard (equiv. actionButton : toggle Assist,
-  // lie a la carte de statut Assist, + Reconnect avec feedback temporaire) ─
   let assistEnabled = true;
   const btnAssist = document.getElementById('btn-assist-toggle');
   const assistDot = document.getElementById('assist-card-dot');
@@ -1319,13 +1199,6 @@
     }, 900);
   });
 
-  // ── Assist tab : dropdown de configuration (equiv. customConfigDropdown)
-  // "New config..." est TOUJOURS un item selectionnable de la liste, meme
-  // quand une config existe deja -- ce n'est pas un simple libelle "Default"
-  // qui disparait des qu'on cree une config. La selection dans le menu et
-  // le bouton Create/Delete du bas sont deux etats independants :
-  // - viewingNew : quel item est actuellement affiche/edite
-  // - savedConfigName : la config creee (ou null si aucune) ────────────────
   document.getElementById('btn-open-folder').addEventListener('click', function () {
     const original = this.textContent;
     this.textContent = 'Opening…';
@@ -1403,7 +1276,6 @@
   });
   refreshConfigUI();
 
-  // ── Setup tab : bouton "Restore HidHide now" (feedback visuel uniquement)
   document.getElementById('btn-restore-hidhide').addEventListener('click', function () {
     const original = this.textContent;
     this.textContent = 'Restoring…';
