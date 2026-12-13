@@ -8,7 +8,7 @@
 
 FH6 Drift Assist is a **Forza Horizon 6 controller drift assist** tool. It reads your real controller input together with live Forza telemetry (front slip angle, yaw rate, body slip, speed) in real time, blends in a gyro correction and a counter-steer correction that fade in only once you're actually sliding, and sends the corrected output to a virtual Xbox 360 controller — while your real controller is hidden from Forza at the driver level (via HidHide) so the game only ever sees one clean input, never two.
 
-## 📥 Download
+## 📥 Download (paid)
 
 FH6 Drift Assist is distributed through our Discord server, where you'll find the latest download, setup instructions, and support.
 
